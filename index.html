@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucide → Webflow Icon Converter</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <h1>Lucide → Webflow</h1>
+        <span id="version-badge" class="badge">Loading…</span>
+      </header>
+
+      <div class="layout">
+        <aside class="panel controls-panel">
+          <label class="field">
+            <span class="label">Search icons</span>
+            <input
+              type="search"
+              id="search"
+              placeholder="e.g. heart, arrow, menu…"
+              autocomplete="off"
+            />
+          </label>
+
+          <div class="field">
+            <span class="label">Size <span id="size-value" class="value-hint">24px</span></span>
+            <div class="range-row">
+              <input type="range" id="size-slider" min="12" max="96" value="24" step="1" />
+              <input type="number" id="size-input" min="12" max="96" value="24" step="1" />
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label"
+              >Stroke width <span id="stroke-value" class="value-hint">2</span></span
+            >
+            <div class="range-row">
+              <input
+                type="range"
+                id="stroke-slider"
+                min="0.5"
+                max="4"
+                value="2"
+                step="0.25"
+              />
+              <input
+                type="number"
+                id="stroke-input"
+                min="0.5"
+                max="4"
+                value="2"
+                step="0.25"
+              />
+            </div>
+          </div>
+
+          <label class="field">
+            <span class="label">Class prefix</span>
+            <input type="text" id="class-prefix" value="icon" />
+          </label>
+
+          <label class="field checkbox-field">
+            <input type="checkbox" id="non-scaling-stroke" checked />
+            <span>Non-scaling stroke (<code>vector-effect</code>)</span>
+          </label>
+
+          <fieldset class="field format-field">
+            <legend class="label">Output format</legend>
+            <label class="radio-field">
+              <input type="radio" name="format" value="svg-css" checked />
+              <span>SVG + CSS</span>
+            </label>
+            <label class="radio-field">
+              <input type="radio" name="format" value="svg-only" />
+              <span>SVG only</span>
+            </label>
+          </fieldset>
+
+          <button type="button" id="copy-btn" class="btn-primary" disabled>
+            Copy embed code
+          </button>
+          <p class="hint">
+            Paste into Webflow <strong>Embed</strong> (SVG only) or the custom
+            <strong>SVG code editor</strong> (SVG + CSS).
+          </p>
+
+          <p id="load-status" class="status" aria-live="polite"></p>
+        </aside>
+
+        <main class="panel grid-panel">
+          <p id="grid-count" class="grid-meta"></p>
+          <div id="icon-grid" class="icon-grid" role="listbox" aria-label="Icons"></div>
+        </main>
+
+        <aside class="panel preview-panel">
+          <h2 class="panel-title">Preview</h2>
+          <div id="preview-wrap" class="preview-wrap">
+            <p class="empty-state">Select an icon</p>
+          </div>
+          <h2 class="panel-title">Embed code</h2>
+          <textarea
+            id="output-code"
+            class="output-code"
+            readonly
+            spellcheck="false"
+            placeholder="Select an icon to generate code…"
+          ></textarea>
+        </aside>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
