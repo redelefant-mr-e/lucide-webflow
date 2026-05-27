@@ -27,6 +27,11 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+      - name: Verify build output
+        run: |
+          test -f dist/index.html
+          grep -q '/lucide-webflow/assets/' dist/index.html
+          grep -q 'assets/index-.*\.js' dist/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

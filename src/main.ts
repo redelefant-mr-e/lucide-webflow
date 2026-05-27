@@ -1,3 +1,4 @@
+import "./styles.css";
 import {
   LUCIDE_VERSION,
   fetchIconSvg,
